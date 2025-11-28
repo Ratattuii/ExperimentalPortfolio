@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arthur Selegar | Portfólio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset e variáveis CSS */
+        :root {
+            --primary: #00ff00;
+            --secondary: #00cc00;
+            --accent: #ff00ff;
+            --bg-dark: #0a0a0a;
+            --bg-medium: #111;
+            --bg-light: #222;
+            --text: #e0e0e0;
+            --scan-line: rgba(0, 255, 0, 0.05);
+            --glow: 0 0 10px var(--primary), 0 0 20px var(--primary);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', monospace;
+        }
+        
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text);
+            overflow: hidden;
+            line-height: 1.6;
+        }
+        
+        /* Efeito CRT */
+        .crt-effect::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.25) 50%
+            );
+            background-size: 100% 4px;
+            z-index: 1000;
+            pointer-events: none;
+            animation: scanline 8s linear infinite;
+        }
+        
+        .crt-effect::after {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: rgba(0, 30, 0, 0.05);
+            opacity: 0.3;
+            z-index: 1001;
+            pointer-events: none;
+        }
+        
+        @keyframes scanline {
+            0% {
+                background-position: 0 0;
+            }
+            100% {
+                background-position: 0 100%;
+            }
+        }
+        
+        /* Container principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* Cabeçalho */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 2px solid var(--primary);
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-shadow: var(--glow);
+            letter-spacing: 2px;
+        }
+        
+        /* Área do jogo e conteúdo */
+        .game-container {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 30px;
+            height: 70vh;
+        }
+        
+        #game-area {
+            position: relative;
+            border: 2px solid var(--primary);
+            background-color: var(--bg-medium);
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+        }
+        
+        #snake-game {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .content-area {
+            background-color: var(--bg-medium);
+            border: 1px solid var(--primary);
+            padding: 20px;
+            overflow-y: auto;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.2);
+        }
+        
+        /* Seções de conteúdo */
+        .content-section {
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            text-shadow: var(--glow);
+            border-bottom: 1px solid var(--primary);
+            padding-bottom: 10px;
+        }
+        
+        /* Sobre */
+        .about-content {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 5px;
+            border: 2px solid var(--primary);
+            box-shadow: var(--glow);
+            background-color: var(--bg-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+        
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .skill-tag {
+            background-color: var(--bg-light);
+            padding: 5px 15px;
+            border: 1px solid var(--primary);
+            border-radius: 3px;
+            font-size: 0.9rem;
+        }
+        
+        /* Projetos */
+        .project-card {
+            background-color: var(--bg-light);
+            border: 1px solid var(--primary);
+            padding: 15px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+        
+        .project-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 255, 0, 0.3);
+        }
+        
+        .project-title {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .project-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .project-link {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.3s;
+        }
+        
+        .project-link:hover {
+            color: var(--primary);
+        }
+        
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .tech-tag {
+            background-color: var(--bg-medium);
+            padding: 3px 10px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            border: 1px solid var(--secondary);
+        }
+        
+        /* Contato */
+        .contact-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .contact-link {
+            color: var(--text);
+            font-size: 2rem;
+            transition: all 0.3s;
+        }
+        
+        .contact-link:hover {
+            color: var(--primary);
+            text-shadow: var(--glow);
+            transform: scale(1.2);
+        }
+        
+        /* Alvos de navegação no jogo */
+        .nav-target {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border: 2px dashed var(--accent);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 20;
+        }
+        
+        .nav-target:hover {
+            background-color: rgba(255, 0, 255, 0.1);
+        }
+        
+        .nav-target.about { top: 20%; left: 20%; }
+        .nav-target.projects { top: 60%; left: 70%; }
+        .nav-target.contact { top: 30%; left: 80%; }
+        
+        /* Instruções */
+        .game-instructions {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: rgba(10, 10, 10, 0.8);
+            padding: 10px 15px;
+            border: 1px solid var(--primary);
+            border-radius: 5px;
+            font-size: 0.9rem;
+            z-index: 100;
+        }
+        
+        /* Animações */
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.9; }
+        }
+        
+        .flicker {
+            animation: flicker 3s infinite;
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body class="crt-effect">
+    <div class="container">
+        <header>
+            <div class="logo flicker">ARTHUR SELEGAR</div>
+            <div class="score">SCORE: <span id="score">0</span></div>
+        </header>
+        
+        <div class="game-container">
+            <div id="game-area">
+                <canvas id="snake-game"></canvas>
+                
+                <!-- Alvos de navegação -->
+                <div class="nav-target about pulse" data-target="about">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="nav-target projects pulse" data-target="projects">
+                    <i class="fas fa-code"></i>
+                </div>
+                <div class="nav-target contact pulse" data-target="contact">
+                    <i class="fas fa-envelope"></i>
+                </div>
+            </div>
+            
+            <div class="content-area">
+                <!-- Seção Sobre -->
+                <div id="about" class="content-section active">
+                    <h2 class="section-title">SOBRE MIM</h2>
+                    <div class="about-content">
+                        <div class="about-text">
+                            <p>Olá, eu sou <span style="color: var(--primary);">Arthur Selegar</span>, tenho 18 anos e moro no Brasil.</p>
+                            <p>Tenho paixão por criar experiências e contar histórias, e por isso comecei a experimentar com websites como uma forma de dar vida às minhas ideias.</p>
+                        </div>
+                        <div class="profile-img">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                    <p>Sou desenvolvedor Full Stack com foco em JavaScript, HTML/CSS e React Native.</p>
+                    
+                    <div class="skills">
+                        <div class="skill-tag">JavaScript</div>
+                        <div class="skill-tag">HTML/CSS</div>
+                        <div class="skill-tag">React Native</div>
+                        <div class="skill-tag">MySQL</div>
+                        <div class="skill-tag">Full Stack</div>
+                    </div>
+                </div>
+                
+                <!-- Seção Projetos -->
+                <div id="projects" class="content-section">
+                    <h2 class="section-title">MEUS PROJETOS</h2>
+                    
+                    <div class="project-card">
+                        <h3 class="project-title">BeSafe</h3>
+                        <p>Plataforma web/mobile desenvolvida em React Native que conecta doadores e instituições receptoras em situações de emergência e desastres.</p>
+                        <div class="project-tech">
+                            <div class="tech-tag">React Native</div>
+                            <div class="tech-tag">JavaScript</div>
+                            <div class="tech-tag">MySQL</div>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/Ratattuii/BeSafe" class="project-link" target="_blank">
+                                <i class="fab fa-github"></i> Código
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card">
+                        <h3 class="project-title">Educational Lab Escape Room</h3>
+                        <p>Jogo educativo de escape room sobre drogas e biologia, desenvolvido para ensinar sobre os efeitos reais de substâncias e procedimentos médicos de emergência.</p>
+                        <div class="project-tech">
+                            <div class="tech-tag">JavaScript</div>
+                            <div class="tech-tag">HTML</div>
+                            <div class="tech-tag">CSS</div>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/Ratattuii/Educational-Lab-Escape-Room" class="project-link" target="_blank">
+                                <i class="fab fa-github"></i> Código
+                            </a>
+                            <a href="https://ratattuii.github.io/Educational-Lab-Escape-Room/" class="project-link" target="_blank">
+                                <i class="fas fa-external-link-alt"></i> Demo
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card">
+                        <h3 class="project-title">Letterboxd Watchlist</h3>
+                        <p>Sistema que integra a API do site Letterboxd com sistemas de randomização e pesquisa para melhor visualização do que assistir.</p>
+                        <div class="project-tech">
+                            <div class="tech-tag">JavaScript</div>
+                            <div class="tech-tag">HTML</div>
+                            <div class="tech-tag">CSS</div>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/Ratattuii/Letterboxd_watchlist" class="project-link" target="_blank">
+                                <i class="fab fa-github"></i> Código
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Seção Contato -->
+                <div id="contact" class="content-section">
+                    <h2 class="section-title">CONTATO</h2>
+                    <p style="text-align: center; margin-bottom: 20px;">Entre em contato comigo através dos links abaixo:</p>
+                    <div class="contact-links">
+                        <a href="https://github.com/Ratattuii" class="contact-link" target="_blank">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/arthur-selegar-fritsch/" class="contact-link" target="_blank">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="game-instructions">
+        Use as teclas de seta para navegar a cobrinha até os ícones
+    </div>
+
+    <script>
+        // Configuração do jogo
+        const canvas = document.getElementById('snake-game');
+        const ctx = canvas.getContext('2d');
+        const scoreElement = document.getElementById('score');
+        
+        // Ajustar canvas para o container
+        function resizeCanvas() {
+            const gameArea = document.getElementById('game-area');
+            canvas.width = gameArea.clientWidth;
+            canvas.height = gameArea.clientHeight;
+        }
+        
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        
+        // Variáveis do jogo
+        const gridSize = 20;
+        let snake = [{x: 5, y: 5}];
+        let dx = 1;
+        let dy = 0;
+        let score = 0;
+        let gameSpeed = 120;
+        let currentSection = 'about';
+        
+        // Alvos de navegação
+        const targets = [
+            { type: 'about', element: document.querySelector('.nav-target.about') },
+            { type: 'projects', element: document.querySelector('.nav-target.projects') },
+            { type: 'contact', element: document.querySelector('.nav-target.contact') }
+        ];
+        
+        // Desenhar elementos do jogo
+        function drawGame() {
+            // Limpar canvas
+            ctx.fillStyle = 'rgba(10, 10, 10, 0.8)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Desenhar grade de fundo
+            ctx.strokeStyle = 'rgba(0, 255, 0, 0.1)';
+            ctx.lineWidth = 1;
+            
+            for (let x = 0; x < canvas.width; x += gridSize) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, canvas.height);
+                ctx.stroke();
+            }
+            
+            for (let y = 0; y < canvas.height; y += gridSize) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(canvas.width, y);
+                ctx.stroke();
+            }
+            
+            // Desenhar cobrinha
+            ctx.fillStyle = '#00ff00';
+            snake.forEach((segment, index) => {
+                const alpha = 1 - (index * 0.1);
+                ctx.fillStyle = `rgba(0, 255, 0, ${alpha})`;
+                ctx.fillRect(segment.x * gridSize, segment.y * gridSize, gridSize, gridSize);
+                
+                // Efeito de brilho na cabeça
+                if (index === 0) {
+                    ctx.shadowColor = '#00ff00';
+                    ctx.shadowBlur = 15;
+                    ctx.fillRect(segment.x * gridSize, segment.y * gridSize, gridSize, gridSize);
+                    ctx.shadowBlur = 0;
+                }
+            });
+        }
+        
+        // Atualizar posição da cobrinha
+        function updateSnake() {
+            const head = {x: snake[0].x + dx, y: snake[0].y + dy};
+            
+            // Verificar colisão com as bordas - teletransporte
+            if (head.x < 0) head.x = Math.floor(canvas.width / gridSize) - 1;
+            if (head.x >= canvas.width / gridSize) head.x = 0;
+            if (head.y < 0) head.y = Math.floor(canvas.height / gridSize) - 1;
+            if (head.y >= canvas.height / gridSize) head.y = 0;
+            
+            snake.unshift(head);
+            snake.pop();
+            
+            // Verificar colisão com alvos
+            checkTargetCollision(head);
+        }
+        
+        // Verificar colisão com alvos de navegação
+        function checkTargetCollision(head) {
+            targets.forEach(target => {
+                const rect = target.element.getBoundingClientRect();
+                const gameArea = document.getElementById('game-area').getBoundingClientRect();
+                
+                // Converter coordenadas para o sistema de grid do jogo
+                const targetX = Math.floor((rect.left - gameArea.left + rect.width / 2) / gridSize);
+                const targetY = Math.floor((rect.top - gameArea.top + rect.height / 2) / gridSize);
+                
+                // Verificar se a cabeça da cobrinha está próxima do alvo
+                if (Math.abs(head.x - targetX) < 2 && Math.abs(head.y - targetY) < 2) {
+                    activateSection(target.type);
+                    
+                    // Efeito visual no alvo
+                    target.element.style.backgroundColor = 'rgba(255, 0, 255, 0.3)';
+                    target.element.style.transform = 'scale(1.2)';
+                    
+                    setTimeout(() => {
+                        target.element.style.backgroundColor = '';
+                        target.element.style.transform = '';
+                    }, 300);
+                    
+                    // Pontuação
+                    score += 10;
+                    scoreElement.textContent = score;
+                }
+            });
+        }
+        
+        // Ativar seção de conteúdo
+        function activateSection(section) {
+            // Desativar seção atual
+            document.querySelector(`#${currentSection}`).classList.remove('active');
+            
+            // Ativar nova seção
+            document.querySelector(`#${section}`).classList.add('active');
+            currentSection = section;
+        }
+        
+        // Controles do teclado
+        document.addEventListener('keydown', (e) => {
+            // Impedir rolagem da página com as setas
+            if([37, 38, 39, 40].includes(e.keyCode)) {
+                e.preventDefault();
+            }
+            
+            // Controles da cobrinha
+            switch(e.key) {
+                case 'ArrowUp':
+                    if (dy !== 1) {
+                        dx = 0;
+                        dy = -1;
+                    }
+                    break;
+                case 'ArrowDown':
+                    if (dy !== -1) {
+                        dx = 0;
+                        dy = 1;
+                    }
+                    break;
+                case 'ArrowLeft':
+                    if (dx !== 1) {
+                        dx = -1;
+                        dy = 0;
+                    }
+                    break;
+                case 'ArrowRight':
+                    if (dx !== -1) {
+                        dx = 1;
+                        dy = 0;
+                    }
+                    break;
+            }
+        });
+        
+        // Navegação por clique nos alvos (fallback)
+        targets.forEach(target => {
+            target.element.addEventListener('click', () => {
+                activateSection(target.type);
+                score += 5;
+                scoreElement.textContent = score;
+            });
+        });
+        
+        // Loop do jogo
+        function gameLoop() {
+            updateSnake();
+            drawGame();
+            setTimeout(gameLoop, gameSpeed);
+        }
+        
+        // Iniciar jogo
+        gameLoop();
+    </script>
+</body>
+</html>
